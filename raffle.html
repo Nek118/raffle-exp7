@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年会大屏抽奖系统</title>
+  <link rel="stylesheet" href="./raffle.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">福</div>
+        <div class="brand-text">
+          <h1>2026 年会大屏抽奖</h1>
+          <p class="brand-sub">ANNUAL PARTY · LUCKY DRAW</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btnConfig" class="btn-ghost">⚙ 抽奖配置</button>
+        <button type="button" id="btnResult" class="btn-ghost">🏆 抽奖结果</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section id="screen" class="screen" aria-label="中央大屏">
+        <div class="screen-info">
+          <span id="screenPrize" class="prize-tag">一等奖</span>
+          <span id="screenQuota" class="quota">剩余名额 1 名</span>
+        </div>
+        <div id="screenName" class="screen-name">点击「开始抽奖」开启好运</div>
+        <div id="screenTip" class="screen-tip">按空格键也可以开始 / 暂停</div>
+      </section>
+
+      <div class="wall-head">
+        <span class="wall-title">员工风采</span>
+        <span id="wallCount" class="wall-count">共 24 人</span>
+      </div>
+      <section id="wall" class="wall" aria-label="员工照片墙"></section>
+    </main>
+
+    <footer class="bottombar">
+      <label for="prizeSelect">选择奖项</label>
+      <span class="select-wrap">
+        <select id="prizeSelect" class="select"></select>
+      </span>
+      <button type="button" id="btnRoll" class="primary-btn">开始抽奖</button>
+      <span class="hint"><span class="kbd">空格</span> 开始 / 暂停</span>
+    </footer>
+  </div>
+
+  <div id="configModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="configTitle">抽奖配置</h2>
+        <button type="button" id="configClose" class="modal-close" aria-label="关闭配置弹窗">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label class="field-label" for="nameInput">人员名单（每行一个姓名，也可用逗号、顿号或空格分隔）</label>
+          <textarea id="nameInput" class="name-input" rows="6" spellcheck="false"></textarea>
+          <p id="nameCount" class="field-tip">共 24 人（重复的姓名会自动去重）</p>
+        </div>
+        <div class="field">
+          <span class="field-label">各奖项人数</span>
+          <div id="prizeCounts" class="prize-counts"></div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="excludeSwitch">
+          <span class="slider"></span>
+          <span>排除已中奖人员（开启后，中奖者不再参与后续抽奖）</span>
+        </label>
+        <p id="configError" class="config-error hide"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="configCancel" class="btn-ghost">取消</button>
+        <button type="button" id="configSave" class="primary-btn">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="resultTitle">抽奖结果</h2>
+        <button type="button" id="resultClose" class="modal-close" aria-label="关闭结果弹窗">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="result-hint">点击中奖姓名可删除其中奖资格，该人员将重新回到抽奖池。</p>
+        <div id="resultList" class="result-list"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="resultDone" class="primary-btn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hide" role="status"></div>
+
+  <script src="./raffle.js"></script>
+</body>
+</html>
